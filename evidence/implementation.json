@@ -1,0 +1,89 @@
+{
+  "tool": "Vivado 2019.2",
+  "part": "xc7a75tfgg484-2",
+  "timing_fixture": "tools/harness.v",
+  "period_ns": 20.0,
+  "harness_sha256": "d86072516e04218e430cba24215c86fd47effc9d5b424cf9c493694daa089907",
+  "examples": [
+    {
+      "firfold_sha256": "bdd42a80d6966c8b0b283880724467c99215267db3c399043ececf3f0fc09ab1",
+      "taps": 65,
+      "sample_bits": 16,
+      "coeff_bits": 14,
+      "routable_nets": 287,
+      "routed": 287,
+      "routing_errors": 0,
+      "setup_slack_ns": 13.741,
+      "hold_slack_ns": 0.115,
+      "report_drc_violations": 0,
+      "filter_only": {
+        "LUT": 143,
+        "logic_LUT": 143,
+        "LUTRAM": 0,
+        "SRL": 0,
+        "FF": 64,
+        "RAMB36": 0,
+        "RAMB18": 1,
+        "DSP48": 1
+      },
+      "including_fixture": {
+        "LUT": 154,
+        "logic_LUT": 150,
+        "LUTRAM": 0,
+        "SRL": 4,
+        "FF": 122,
+        "RAMB36": 0,
+        "RAMB18": 1,
+        "DSP48": 1
+      },
+      "xsim_functional": {
+        "cycles": 100000,
+        "accepted": 2610,
+        "consumed": 2609,
+        "stalled": 853,
+        "pass": true,
+        "bus_sha256": "5b3c06f85cec16be82dcbf96d894b1a3effd4a5c7c93ac089e0663babd0125ba"
+      }
+    },
+    {
+      "firfold_sha256": "dedae0095f8d355dcf64d7f8d350e91d57faf3108c335df801666c0139d4a0f0",
+      "taps": 255,
+      "sample_bits": 24,
+      "coeff_bits": 18,
+      "routable_nets": 392,
+      "routed": 392,
+      "routing_errors": 0,
+      "setup_slack_ns": 13.62,
+      "hold_slack_ns": 0.07,
+      "report_drc_violations": 0,
+      "filter_only": {
+        "LUT": 195,
+        "logic_LUT": 195,
+        "LUTRAM": 0,
+        "SRL": 0,
+        "FF": 84,
+        "RAMB36": 1,
+        "RAMB18": 0,
+        "DSP48": 1
+      },
+      "including_fixture": {
+        "LUT": 206,
+        "logic_LUT": 203,
+        "LUTRAM": 0,
+        "SRL": 3,
+        "FF": 157,
+        "RAMB36": 1,
+        "RAMB18": 0,
+        "DSP48": 1
+      },
+      "xsim_functional": {
+        "cycles": 100000,
+        "accepted": 751,
+        "consumed": 750,
+        "stalled": 237,
+        "pass": true,
+        "bus_sha256": "ada007586a08399c55b42937cf64c9b50b0c0c2ab3bc79e21e167f62a15b927c"
+      }
+    }
+  ]
+}

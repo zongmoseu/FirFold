@@ -1,0 +1,183 @@
+<!doctype html>
+<!--
+/*@license*/
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"
+    />
+    <title>FirFold · 定点滤波器工作台</title>
+    <style>
+      /*@css*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true">
+            <rect width="38" height="38" rx="10" fill="#8ce4b2" />
+            <path
+              d="M8 16v6m5-12v18m6-22v26m6-20v14m5-10v6"
+              stroke="#142522"
+              stroke-width="3.3"
+              stroke-linecap="round"
+            /></svg
+          >FirFold
+        </div>
+        <span class="subtitle">定点 FIR 工作台</span>
+        <div class="flex"></div>
+        <button id="explain">原理</button><button id="files">仿真文件</button
+        ><button id="rtl" class="accent">下载 Verilog ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="overline" id="meta"></div>
+          <h1>低通滤波器</h1>
+        </div>
+        <div id="verdict" role="status"></div>
+      </div>
+      <div class="main">
+        <aside class="card controls">
+          <div class="heading">
+            <h2>设计参数</h2>
+            <div class="flex"></div>
+            <button id="reset" class="link">还原</button>
+          </div>
+          <label for="preset">滤波方案</label
+          ><select id="preset"></select>
+          <div id="edges"></div>
+          <div class="labelrow"><label for="length">抽头数</label><span id="order"></span></div>
+          <select id="length"></select>
+          <div class="labelrow"><label for="width">系数位宽</label><b id="widthValue"></b></div>
+          <input type="range" id="width" min="8" max="18" step="1" value="14" />
+          <div class="labelrow mini"><span>8 bit</span><span>18 bit</span></div>
+          <label for="sample">有符号采样位宽</label
+          ><select id="sample"></select>
+          <div id="target"></div>
+        </aside>
+        <section class="card graph">
+          <div class="heading">
+            <h2>频率响应</h2>
+            <div class="flex"></div>
+            <div class="legend"><i class="float"></i>浮点<i></i>定点<i class="goal"></i>指标</div>
+          </div>
+          <div id="plot" class="plot">
+            <canvas id="response" aria-label="采样频率响应，移动查看具体频点"></canvas>
+            <div id="tip" hidden></div>
+          </div>
+          <div id="meters"></div>
+        </section>
+      </div>
+      <div class="extras">
+        <section class="card listen">
+          <div class="heading">
+            <h2>试听对照</h2>
+            <div class="flex"></div>
+            <button id="audioFile" class="link">导出 WAV ↓</button>
+          </div>
+          <div id="clip"></div>
+          <canvas id="wave" aria-label="输入和滤波结果波形"></canvas>
+          <div class="transport">
+            <button id="dry">▶ 原声</button><button id="wet">▶ 滤波后</button
+            ><button id="stop" aria-label="停止播放">■ 停止</button>
+          </div>
+          <p id="note" role="status"></p>
+        </section>
+        <section class="card cost">
+          <div class="heading">
+            <h2>硬件开销</h2>
+            <div class="flex"></div>
+            <span>单乘法器复用</span>
+          </div>
+          <div id="costGrid"></div>
+          <div id="flow"></div>
+          <p id="rate"></p>
+        </section>
+        <section class="card precision">
+          <div class="heading">
+            <h2>系数精度扫描</h2>
+            <div class="flex"></div>
+            <span>阻带衰减 · dB</span>
+          </div>
+          <div id="sweep"></div>
+          <p id="sweepNote"></p>
+        </section>
+      </div>
+      <details class="card kernel">
+        <summary>查看系数和整数增益</summary>
+        <div class="heading">
+          <p id="dc"></p>
+          <div class="flex"></div>
+          <button id="csv">导出 CSV ↓</button>
+        </div>
+        <canvas id="impulse" aria-label="量化脉冲响应"></canvas>
+        <pre id="q"></pre>
+      </details>
+      <footer>
+        FirFold 0.1 · 浮点设计和精度扫描由 SciPy
+        计算。指标取自离散频率网格，硬件时序以实际实现为准。所有操作均离线。
+      </footer>
+    </main>
+    <dialog id="how">
+      <form method="dialog"><button>关闭</button></form>
+      <h2>对称性如何节省乘法器</h2>
+      <p>
+        若 N
+        个系数首尾对称，最老和最新两个采样可以先相加，再与同一个系数相乘。中间的样本只用一次。每次只算一对，所有乘法复用同一条流水线。
+      </p>
+      <pre>
+y[n] = Σ h[k] × (x[n-k] + x[n-(N-1-k)])
+     + h[m] × x[n-m]     (0 ≤ k &lt; m, m = (N-1)/2)</pre
+      >
+      <p>
+        折叠后的硬件每次需要 (N+1)/2 次乘法，另加 5
+        个时钟周期才可连续接收下一笔。按样本计算的群延迟取决于抽头数，它和计算时间分别计量。
+      </p>
+      <p>
+        先改变系数位宽，观察阻带中的定点曲线。位宽越大通常越接近浮点结果，个别频率可能例外。缩短抽头数则能提高吞吐率，但过渡带可能变宽。
+      </p>
+      <p>
+        工作台使用预先运行的 SciPy
+        扫描。设计自定义频率请运行源码包中的命令行，生成自己的单文件报告。采样位宽影响整数噪声和削顶，频率响应图仅展示系数量化效应。
+      </p>
+    </dialog>
+    <dialog id="kit">
+      <form method="dialog"><button>关闭</button></form>
+      <h2>在本机验证当前设计</h2>
+      <p>选择下面三个文件，保存到同一空目录，文件名保持不变。使用 Icarus Verilog 编译和运行。</p>
+      <div class="transport">
+        <button id="rtl2">firfold.v ↓</button><button id="tb">tb_fir.sv ↓</button
+        ><button id="vectors">vectors.txt ↓</button>
+      </div>
+      <pre>
+iverilog -g2012 -s tb_fir -o sim firfold.v tb_fir.sv
+vvp sim</pre
+      >
+      <p>
+        测试使用整数直接卷积作为参照，包括脉冲、直流、交替满幅、随机输入、复位和输出反压。看到
+        FIR_CHECK_PASS 表示当前样本逐项匹配。滤波指标是否达标请另看主界面的数值。
+      </p>
+      <p>
+        可以用下列命令调用源码包中的 Python 生成器。请先安装
+        requirements.txt，使用不存在的输出目录。
+      </p>
+      <pre id="command"></pre>
+    </dialog>
+    <script id="fixtures" type="application/json">
+      /*@data*/
+    </script>
+    <script>
+      /*@logic*/
+    </script>
+    <script>
+      /*@js*/
+    </script>
+  </body>
+</html>

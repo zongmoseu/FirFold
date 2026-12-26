@@ -1,0 +1,130 @@
+{
+  "totals": {
+    "samples": 31794,
+    "stalls": 47901,
+    "clipped": 996,
+    "full_rate": 21312
+  },
+  "cases": [
+    {
+      "taps": 3,
+      "coeff": 8,
+      "sample_bits": 8,
+      "samples": 1844,
+      "clipped": 0,
+      "stalls": 1595,
+      "full_rate": 1315,
+      "interval": 7
+    },
+    {
+      "taps": 7,
+      "coeff": 9,
+      "sample_bits": 12,
+      "samples": 1888,
+      "clipped": 0,
+      "stalls": 1762,
+      "full_rate": 1341,
+      "interval": 9
+    },
+    {
+      "taps": 15,
+      "coeff": 10,
+      "sample_bits": 16,
+      "samples": 1976,
+      "clipped": 6,
+      "stalls": 2328,
+      "full_rate": 1349,
+      "interval": 13
+    },
+    {
+      "taps": 31,
+      "coeff": 11,
+      "sample_bits": 18,
+      "samples": 2152,
+      "clipped": 33,
+      "stalls": 1381,
+      "full_rate": 1453,
+      "interval": 21
+    },
+    {
+      "taps": 33,
+      "coeff": 12,
+      "sample_bits": 20,
+      "samples": 2174,
+      "clipped": 33,
+      "stalls": 2469,
+      "full_rate": 1544,
+      "interval": 22
+    },
+    {
+      "taps": 63,
+      "coeff": 13,
+      "sample_bits": 24,
+      "samples": 2504,
+      "clipped": 71,
+      "stalls": 3603,
+      "full_rate": 1676,
+      "interval": 37
+    },
+    {
+      "taps": 65,
+      "coeff": 14,
+      "sample_bits": 16,
+      "samples": 2526,
+      "clipped": 77,
+      "stalls": 1232,
+      "full_rate": 1791,
+      "interval": 38
+    },
+    {
+      "taps": 95,
+      "coeff": 15,
+      "sample_bits": 14,
+      "samples": 2664,
+      "clipped": 93,
+      "stalls": 12381,
+      "full_rate": 1318,
+      "interval": 53
+    },
+    {
+      "taps": 127,
+      "coeff": 16,
+      "sample_bits": 10,
+      "samples": 2952,
+      "clipped": 104,
+      "stalls": 1245,
+      "full_rate": 2227,
+      "interval": 69
+    },
+    {
+      "taps": 129,
+      "coeff": 17,
+      "sample_bits": 8,
+      "samples": 2970,
+      "clipped": 86,
+      "stalls": 2876,
+      "full_rate": 2083,
+      "interval": 70
+    },
+    {
+      "taps": 191,
+      "coeff": 18,
+      "sample_bits": 16,
+      "samples": 3528,
+      "clipped": 210,
+      "stalls": 9856,
+      "full_rate": 2109,
+      "interval": 101
+    },
+    {
+      "taps": 255,
+      "coeff": 18,
+      "sample_bits": 24,
+      "samples": 4616,
+      "clipped": 283,
+      "stalls": 7173,
+      "full_rate": 3106,
+      "interval": 133
+    }
+  ]
+}

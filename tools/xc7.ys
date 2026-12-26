@@ -1,0 +1,6 @@
+# Run from a generated design directory containing firfold.v
+read_verilog firfold.v
+synth_xilinx -family xc7 -top firfold -noiopad
+check -assert
+stat -tech xilinx
+write_json mapped.json

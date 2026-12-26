@@ -1,0 +1,18 @@
+{
+  "format": "firfold-synthlab/1",
+  "rate": 48000,
+  "matched": 24000,
+  "clipped": 0,
+  "input_peak": 16454,
+  "output_peak": 16402,
+  "source_sha256": {
+    "chain.v": "e0dae4c7d8f40671e28d0431b1b8d3ba7df29b5836ed68a77c7edb5f0d5768a6",
+    "firfold.v": "bdd42a80d6966c8b0b283880724467c99215267db3c399043ececf3f0fc09ab1",
+    "synth_engine.v": "a9e7e1de392f34c6b6a6ae4a86985ef8ed97eb6d8271559ad0235990fea13d9f",
+    "attack.mem": "b611adcabe06e4cb8965fb7f60ac9df7483cdaa4eaf4f261e2fcdd43a9872a76",
+    "fall.mem": "591fb20fce6aca4ed3d5f2d4e970dd70c05903f587219ba386d66708baf900de",
+    "pitch.mem": "0dfbcbe67b4430aed1d7648872f3847939effd5bb9f924bfe95bda1e2c55412c",
+    "tone.mem": "ba3c32f6649768453ccea20c94b87371bf6cf5d97f174b769a33d38a7579f1a8",
+    "waves.mem": "7469712a6815f3bbb3c4503fcd6107dd2fe49733b8334da4bd2e3195e5db2c82"
+  }
+}
